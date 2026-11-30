@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "repository": "YPT-ME/Local-Encoder",
-  "collected_at": "2026-11-29T19:24:51.881192Z",
-  "total_downloads": 170,
-  "program_downloads": 150,
+  "collected_at": "2026-11-30T02:01:21.742682Z",
+  "total_downloads": 171,
+  "program_downloads": 151,
   "releases": [
     {
       "id": 414043584,
@@ -500,12 +500,12 @@
       "tag_name": "v2.1.5",
       "published_at": "2026-11-25T19:07:52Z",
       "prerelease": false,
-      "download_count": 11,
+      "download_count": 12,
       "assets": [
         {
           "id": 792778563,
           "name": "LocalEncoder-macos-arm64.zip",
-          "download_count": 2
+          "download_count": 3
         },
         {
           "id": 792778564,
