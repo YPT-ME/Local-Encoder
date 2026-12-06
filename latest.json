@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "repository": "YPT-ME/Local-Encoder",
-  "collected_at": "2026-12-06T10:33:38.168797Z",
-  "total_downloads": 182,
-  "program_downloads": 162,
+  "collected_at": "2026-12-06T19:22:48.621401Z",
+  "total_downloads": 189,
+  "program_downloads": 167,
   "releases": [
     {
       "id": 414043584,
@@ -539,6 +539,55 @@
         },
         {
           "id": 792778929,
+          "name": "ffmpeg-source-9.1.tar.xz",
+          "download_count": 0
+        }
+      ]
+    },
+    {
+      "id": 471313012,
+      "tag_name": "v2.1.6",
+      "published_at": "2026-12-06T15:46:18Z",
+      "prerelease": false,
+      "download_count": 7,
+      "assets": [
+        {
+          "id": 841517952,
+          "name": "LocalEncoder-linux-x64.tar.gz",
+          "download_count": 1
+        },
+        {
+          "id": 841517953,
+          "name": "LocalEncoder-macos-x64.zip",
+          "download_count": 1
+        },
+        {
+          "id": 841517954,
+          "name": "LocalEncoder-linux-arm64.tar.gz",
+          "download_count": 1
+        },
+        {
+          "id": 841517955,
+          "name": "LocalEncoder-macos-arm64.zip",
+          "download_count": 1
+        },
+        {
+          "id": 841517961,
+          "name": "LocalEncoder-windows-x64.zip",
+          "download_count": 1
+        },
+        {
+          "id": 841518227,
+          "name": "SHA256SUMS.txt",
+          "download_count": 1
+        },
+        {
+          "id": 841518231,
+          "name": "ffmpeg-source-79619c55e3.tar.gz",
+          "download_count": 1
+        },
+        {
+          "id": 841518298,
           "name": "ffmpeg-source-9.1.tar.xz",
           "download_count": 0
         }
