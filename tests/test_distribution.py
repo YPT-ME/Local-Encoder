@@ -200,6 +200,34 @@ def test_ffmpeg_source_url_matches_bundled_build() -> None:
     assert fetch.source_url_for(tagged) == "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz"
 
 
+def test_ffmpeg_download_retries_while_latest_release_is_republished(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import io
+    import urllib.error
+
+    fetch = _load_script("fetch_ffmpeg")
+    monkeypatch.setattr(fetch.time, "sleep", lambda _s: None)
+    calls: list[str] = []
+
+    def fake_urlopen(request: object, timeout: float) -> io.BytesIO:
+        calls.append(fetch.BTBN_API)
+        if len(calls) < 3:  # the release is gone for a moment while it is republished
+            raise urllib.error.HTTPError(fetch.BTBN_API, 404, "Not Found", None, None)  # type: ignore[arg-type]
+        return io.BytesIO(b"{}")
+
+    monkeypatch.setattr(fetch.urllib.request, "urlopen", fake_urlopen)
+    assert fetch._get(fetch.BTBN_API, api=True) == b"{}"
+    assert len(calls) == 3
+
+    def forbidden(request: object, timeout: float) -> io.BytesIO:
+        raise urllib.error.HTTPError(fetch.BTBN_API, 403, "Forbidden", None, None)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(fetch.urllib.request, "urlopen", forbidden)
+    with pytest.raises(urllib.error.HTTPError):  # not a temporary error: fail at once
+        fetch._get(fetch.BTBN_API, api=True)
+
+
 def test_set_version_stamps_init(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     set_version = _load_script("set_version")
     init = tmp_path / "__init__.py"

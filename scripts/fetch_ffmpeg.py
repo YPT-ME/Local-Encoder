@@ -6,7 +6,7 @@ Usage:
 Platforms: windows-x64, linux-x64, linux-arm64, macos-arm64, macos-x64
 
 Sources (unmodified third-party builds):
-  windows / linux : https://github.com/BtbN/FFmpeg-Builds  (newest "nX.Y-latest" release branch)
+  windows / linux : https://github.com/FFmpeg-Builds/FFmpeg-Builds  (BtbN; newest "nX.Y-latest")
   macOS           : https://ffmpeg.martin-riedl.de          (latest release build)
 
 Writes bin/ffmpeg-build-info.json, which scripts/make_dist.py turns into the FFmpeg section of
@@ -24,6 +24,8 @@ import stat
 import subprocess
 import sys
 import tarfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -32,10 +34,15 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 BIN_DIR = ROOT / "bin"
 
-BTBN_API = "https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/tags/latest"
+BTBN_REPO = "https://github.com/FFmpeg-Builds/FFmpeg-Builds"  # formerly BtbN/FFmpeg-Builds
+BTBN_API = "https://api.github.com/repos/FFmpeg-Builds/FFmpeg-Builds/releases/tags/latest"
 BTBN_PLATFORM = {"windows-x64": "win64", "linux-x64": "linux64", "linux-arm64": "linuxarm64"}
 RIEDL_PLATFORM = {"macos-arm64": "arm64", "macos-x64": "amd64"}
 RIEDL_URL = "https://ffmpeg.martin-riedl.de/redirect/latest/macos/{arch}/release/{tool}.zip"
+# The "latest" BtbN release is republished by its daily auto-build: for a few seconds the API
+# answers 404. Wait and retry on that, on rate limits/server errors and on network errors.
+RETRY_DELAYS = (30, 60, 90, 120)
+RETRY_STATUS = {404, 429, 500, 502, 503, 504}
 
 
 def _get(url: str, api: bool = False) -> bytes:
@@ -44,9 +51,21 @@ def _get(url: str, api: bool = False) -> bytes:
     if api and token:
         headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(request, timeout=600) as resp:  # noqa: S310 – fixed https URLs
-        data: bytes = resp.read()
-        return data
+    for delay in (*RETRY_DELAYS, None):
+        try:
+            with urllib.request.urlopen(request, timeout=600) as resp:  # noqa: S310 – fixed https URLs
+                data: bytes = resp.read()
+                return data
+        except urllib.error.HTTPError as exc:
+            if delay is None or exc.code not in RETRY_STATUS:
+                raise
+            print(f"{url}: HTTP {exc.code}, retrying in {delay} s")
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if delay is None:
+                raise
+            print(f"{url}: {exc}, retrying in {delay} s")
+        time.sleep(delay)
+    raise AssertionError("unreachable")
 
 
 def _btbn_asset(platform: str) -> dict[str, Any]:
@@ -99,9 +118,9 @@ def _fetch_btbn(platform: str) -> dict[str, Any]:
     if "LICENSE.txt" in found:
         (BIN_DIR / "FFmpeg-LICENSE.txt").write_bytes(found["LICENSE.txt"])
     return {
-        "provider": "BtbN/FFmpeg-Builds",
-        "provider_url": "https://github.com/BtbN/FFmpeg-Builds",
-        "build_scripts": "https://github.com/BtbN/FFmpeg-Builds",
+        "provider": "FFmpeg-Builds (BtbN)",
+        "provider_url": BTBN_REPO,
+        "build_scripts": BTBN_REPO,
         "archive_urls": [url],
     }
 

@@ -196,6 +196,12 @@ programs and distributes them **unmodified**. Each release does the following:
   - for a git snapshot build, a GitHub archive of the commit in `ffmpeg -version`;
   - for a tagged build, the `ffmpeg.org` tarball.
 
+The Windows/Linux builds come from the `latest` release of
+[FFmpeg-Builds/FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds) (formerly
+`BtbN/FFmpeg-Builds`; the old URL redirects). Its daily auto-build republishes that release, and
+for a few seconds the API answers 404, so `fetch_ffmpeg.py` waits and retries (404, 429, 5xx,
+network errors) for up to five minutes before failing.
+
 If the build providers change (`scripts/fetch_ffmpeg.py`), keep all of this working. Check the
 generated `THIRD_PARTY_NOTICES.md` and the release assets. This is the project's good-faith
 compliance setup, not legal advice.
