@@ -169,6 +169,12 @@ text, also in `licenses/GPL-3.0.txt`), not its `COPYING.LGPL` with the LGPL addi
 permissions; ship the LGPL-3.0 text in `packaging/licenses/` so the package is complete. This
 is a good-faith setup, not legal advice.
 
+`pip-licenses` is pinned to `<6` in `pyproject.toml` (`build` extra): with `--with-license-file`,
+6.0.1 writes `UNKNOWN` instead of every license text (the release still builds), and 6.0.2
+fails on macOS with `KeyError: 'license_text'` because `pyobjc-core` ships no license file
+(raimon49/pip-licenses#485). Before lifting the pin, check that `licenses/python-packages.txt`
+has the real texts and that the macOS builds pass.
+
 ## FFmpeg license (GPL)
 
 The bundled FFmpeg builds are configured with `--enable-gpl --enable-version3`, so they are

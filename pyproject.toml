@@ -40,7 +40,10 @@ dev = [
 # Used by .github/workflows/release.yml to package the executables
 build = [
     "pyinstaller>=6.10",
-    "pip-licenses>=5.0",
+    # 6.x breaks --with-license-file (used by scripts/make_dist.py): 6.0.1 prints UNKNOWN
+    # instead of every license text, 6.0.2 raises KeyError 'license_text' for a package
+    # without a license file (pyobjc-core on macOS), raimon49/pip-licenses#485.
+    "pip-licenses>=5.0,<6",
 ]
 
 [tool.hatch.version]

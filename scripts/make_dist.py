@@ -62,12 +62,15 @@ def runtime_packages(name: str = "local-encoder") -> list[str]:
 
 
 def _pip_licenses(packages: list[str], fmt: str, *extra: str) -> str:
-    return subprocess.run(
+    result = subprocess.run(
         [sys.executable, "-m", "piplicenses", f"--format={fmt}", "--packages", *packages, *extra],
         capture_output=True,
         text=True,
-        check=True,
-    ).stdout
+    )
+    if result.returncode != 0:
+        # Show pip-licenses' own error in the build log instead of only an exit status.
+        raise SystemExit(f"pip-licenses failed (exit {result.returncode}):\n{result.stderr}")
+    return result.stdout
 
 
 def ffmpeg_details(info: dict[str, str]) -> str:
