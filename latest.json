@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "repository": "YPT-ME/Local-Encoder",
-  "collected_at": "2026-12-18T06:46:08.405898Z",
-  "total_downloads": 216,
-  "program_downloads": 192,
+  "collected_at": "2026-12-18T14:01:53.979714Z",
+  "total_downloads": 218,
+  "program_downloads": 194,
   "releases": [
     {
       "id": 414043584,
@@ -598,7 +598,7 @@
       "tag_name": "v2.1.7",
       "published_at": "2026-12-17T14:55:39Z",
       "prerelease": false,
-      "download_count": 7,
+      "download_count": 9,
       "assets": [
         {
           "id": 896319588,
@@ -623,7 +623,7 @@
         {
           "id": 896319598,
           "name": "LocalEncoder-windows-x64.zip",
-          "download_count": 1
+          "download_count": 3
         },
         {
           "id": 896320526,
