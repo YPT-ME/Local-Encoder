@@ -4,7 +4,7 @@ Automatic observations of GitHub release asset counters, collected about hourly.
 
 | Latest observation (UTC) | All release assets | Program packages only |
 | --- | --- | --- |
-| 2026-12-19T02:19:42.094646Z | 221 | 197 |
+| 2026-12-19T08:09:02.932504Z | 223 | 199 |
 
 ## Program downloads per version and platform
 
@@ -12,7 +12,7 @@ Cumulative totals, including downloads before collection began.
 
 | Version | windows-x64 | macos-arm64 | macos-x64 | linux-x64 | linux-arm64 | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| v2.1.7 | 5 | 1 | 1 | 2 | 1 | 10 |
+| v2.1.7 | 5 | 2 | 2 | 2 | 1 | 12 |
 | v2.1.6 | 14 | 2 | 1 | 7 | 1 | 25 |
 | v2.1.5 | 7 | 5 | 2 | 5 | 3 | 22 |
 | v2.1.4 | 9 | 1 | 1 | 1 | 1 | 13 |
@@ -25,7 +25,7 @@ Cumulative totals, including downloads before collection began.
 | v1.0.1 | 2 | 2 | 2 | 1 | 1 | 8 |
 | v1.0.0 | 3 | 1 | 1 | 1 | 1 | 7 |
 | v0.1.0 | 3 | 1 | 1 | 1 | 1 | 7 |
-| **Total** | 93 | 25 | 17 | 43 | 19 | 197 |
+| **Total** | 93 | 26 | 18 | 43 | 19 | 199 |
 
 ## Program downloads per UTC day
 
@@ -34,6 +34,7 @@ Increases between collections, assigned to the day of the later collection.
 | Day (UTC) | Downloads | Version and platform |
 | --- | ---: | --- |
 | Before 2026-10-16 18:51 (time unknown) | 14 | v0.1.0 windows-x64: 2, v1.0.0 windows-x64: 2, v1.0.1 macos-x64: 1, v1.0.1 windows-x64: 1, v1.0.1 macos-arm64: 1, v1.0.2 windows-x64: 1, v2.0.0 windows-x64: 4, v2.1.0 windows-x64: 2 |
+| 2026-12-19 | 2 | v2.1.7 macos-x64: 1, v2.1.7 macos-arm64: 1 |
 | 2026-12-18 | 5 | v2.1.7 windows-x64: 4, v2.1.7 linux-x64: 1 |
 | 2026-12-17 | 6 | v2.1.6 linux-x64: 1, v2.1.7 linux-x64: 1, v2.1.7 macos-x64: 1, v2.1.7 macos-arm64: 1, v2.1.7 linux-arm64: 1, v2.1.7 windows-x64: 1 |
 | 2026-12-16 | 1 | v2.1.6 windows-x64: 1 |
@@ -86,6 +87,7 @@ Downloads happened at some moment between the two collection times.
 
 | From (UTC) | To (UTC) | Downloads | Version and platform |
 | --- | --- | ---: | --- |
+| 2026-12-19 02:19 | 2026-12-19 08:09 | 2 | v2.1.7 macos-x64: 1, v2.1.7 macos-arm64: 1 |
 | 2026-12-18 14:01 | 2026-12-18 19:01 | 3 | v2.1.7 linux-x64: 1, v2.1.7 windows-x64: 2 |
 | 2026-12-18 06:46 | 2026-12-18 14:01 | 2 | v2.1.7 windows-x64: 2 |
 | 2026-12-17 10:09 | 2026-12-17 16:42 | 5 | v2.1.7 linux-x64: 1, v2.1.7 macos-x64: 1, v2.1.7 macos-arm64: 1, v2.1.7 linux-arm64: 1, v2.1.7 windows-x64: 1 |
@@ -133,7 +135,6 @@ Downloads happened at some moment between the two collection times.
 | 2026-11-02 06:25 | 2026-11-02 17:13 | 4 | v2.1.2 windows-x64: 3, v2.1.2 linux-x64: 1 |
 | 2026-11-01 01:17 | 2026-11-01 07:38 | 3 | v2.1.2 windows-x64: 3 |
 | 2026-10-31 12:47 | 2026-10-31 17:48 | 3 | v2.1.2 windows-x64: 3 |
-| 2026-10-30 07:16 | 2026-10-30 14:19 | 2 | v2.1.2 windows-x64: 2 |
 
 ## About the data
 
