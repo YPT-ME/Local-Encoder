@@ -4,7 +4,7 @@ Automatic observations of GitHub release asset counters, collected about hourly.
 
 | Latest observation (UTC) | All release assets | Program packages only |
 | --- | --- | --- |
-| 2026-12-26T07:26:04.522630Z | 228 | 204 |
+| 2026-12-26T14:58:45.774919Z | 228 | 204 |
 
 ## Program downloads per version and platform
 
