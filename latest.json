@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "repository": "YPT-ME/Local-Encoder",
-  "collected_at": "2026-12-31T15:28:05.494853Z",
-  "total_downloads": 232,
-  "program_downloads": 208,
+  "collected_at": "2026-12-31T21:57:35.077258Z",
+  "total_downloads": 241,
+  "program_downloads": 216,
   "releases": [
     {
       "id": 414043584,
@@ -598,37 +598,37 @@
       "tag_name": "v2.1.7",
       "published_at": "2026-12-17T14:55:39Z",
       "prerelease": false,
-      "download_count": 23,
+      "download_count": 32,
       "assets": [
         {
           "id": 896319588,
           "name": "LocalEncoder-linux-x64.tar.gz",
-          "download_count": 4
+          "download_count": 5
         },
         {
           "id": 896319590,
           "name": "LocalEncoder-macos-x64.zip",
-          "download_count": 2
+          "download_count": 3
         },
         {
           "id": 896319593,
           "name": "LocalEncoder-macos-arm64.zip",
-          "download_count": 2
+          "download_count": 5
         },
         {
           "id": 896319594,
           "name": "LocalEncoder-linux-arm64.tar.gz",
-          "download_count": 1
+          "download_count": 2
         },
         {
           "id": 896319598,
           "name": "LocalEncoder-windows-x64.zip",
-          "download_count": 12
+          "download_count": 14
         },
         {
           "id": 896320526,
           "name": "SHA256SUMS.txt",
-          "download_count": 1
+          "download_count": 2
         },
         {
           "id": 896320558,
